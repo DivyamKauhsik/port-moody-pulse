@@ -539,6 +539,18 @@ window.PMP_ARTICLES = {
     body: [],
   },
 
+  angela: {
+    page: "from-family-table-to-community-impact",
+    liveDate: "2026-12-11",
+    related: ["kyla", "wei"],
+    keywords: ["Angela Calla", "mortgage broker", "The Mortgage Code", "Port Moody"],
+    tag: "Community \u00b7 People",
+    title: "From Family Table to Community Impact: Angela Calla's Story",
+    desc: "Angela Calla bought her first home in Port Moody at 22. Her story starts at her parents' table, with a lesson about what a home is for.",
+    meta: "By Divyam Kaushik \u00b7 10 min read",
+    body: [],
+  },
+
   electionresults: {
     page: "election-results-2026",
     keywords: ["election results", "Port Moody election 2026"],
@@ -570,6 +582,7 @@ const PMP_IMG = {
   kawa:      { src: "/images/ethereal-bridal-01.jpg", alt: "Elena and Szymon Kawa of Ethereal Bridal on Clarke Street", credit: "Courtesy of Ethereal Bridal" },
   kyla:      { src: "/images/kyla-knowles.jpg", alt: "Kyla Knowles", credit: "Kyla Knowles" },
   wei:       { src: "/images/wei-chou.jpg", alt: "Wei Chou at a BC Greens tent during the campaign", credit: "Wei Chou" },
+  angela:    { src: "/images/angela-calla.jpg", alt: "Angela Calla with her two children in Bert Flinn Park", credit: "Angela Calla" },
   trails:    { src: "/images/burrard-inlet-sailboats.jpg", alt: "Sailboats on Burrard Inlet at Port Moody", credit: "Wikimedia Commons", creditUrl: "https://commons.wikimedia.org/wiki/File:Burrard_Inlet,_Port_Moody,_British_Columbia.jpg" },
   portwood:  { src: "/images/stories/portwood-centre.jpg", alt: "The Portwood presentation centre on St. Johns Street in Port Moody", credit: "Port Moody Pulse" },
   electionresults: { src: "/images/voter-guide-og.png", alt: "Port Moody Pulse voter guide", credit: "Port Moody Pulse" },
