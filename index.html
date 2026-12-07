@@ -215,7 +215,8 @@
     .weather-temp{font-family:var(--serif);font-size:30px;line-height:1}
     .weather-cond{color:var(--ink-soft);font-weight:600}
     .weather-meta{font-size:14px;color:var(--muted)}
-    .weather-days{display:flex;gap:18px;margin-left:auto;font-size:14px;color:var(--ink-soft)}
+    .weather-days{display:flex;gap:18px;margin-left:auto;font-size:14px;color:var(--ink-soft);flex-wrap:wrap}
+    @media(max-width:640px){.weather-band{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 18px}.weather-now{flex-wrap:wrap}.weather-days{margin-left:0;gap:8px 14px}}
     .weather-days b{color:var(--ink)}
     .archive-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
     .archive-main{background:var(--teal);color:var(--inverse);padding:46px;min-height:390px;display:flex;flex-direction:column;justify-content:space-between}
@@ -333,7 +334,6 @@
         <a href="/archive.html">Archive</a>
         <a href="/about.html">About</a>
         <a href="/advertise.html">Advertise</a>
-        <a href="/voter-guide-provincial.html" class="nav-hot">Election results</a>
       </nav>
     </div>
   </div>
@@ -375,7 +375,7 @@
       </div>
     </section>
 
-    <section class="weather-sec">
+    <section class="weather-sec" id="weather-sec">
       <div class="wrap">
         <div class="weather-band" id="weather-band" hidden>
           <div class="weather-now">
@@ -388,17 +388,6 @@
         </div>
       </div>
     </section>
-
-    <aside class="vote-banner" aria-label="Voter guide">
-      <div class="wrap vote-inner">
-        <div class="vote-text">
-          <strong>Port Moody-Burquitlam voted.</strong>
-          <span>Final count, certified November 9: John McEwen won with 11,929 votes, 1,169 ahead of Rick Glumac. The official municipal results are in too.</span>
-        </div>
-        <a class="button" href="/voter-guide-provincial.html">See the provincial results <span aria-hidden="true">&#8594;</span></a>
-        <a class="text-link" href="/stories/election-results-2026.html">Municipal results &#8594;</a>
-      </div>
-    </aside>
 
     <aside class="halloween-banner" aria-label="Christmas lights map">
       <div class="wrap halloween-inner">
@@ -468,38 +457,38 @@
         </div>
         <div class="events-grid">
           <article class="event-card">
-            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>4</strong></div>
+            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>11</strong></div>
             <div>
-              <h3>Theatrix Presents: Snowball</h3>
-              <p>Fri, 7&#160;PM &#183; Inlet Theatre</p>
+              <h3>Port Moody Film Society Presents: The Mole Agent</h3>
+              <p>Fri, 7:30&#160;PM &#183; Inlet Theatre</p>
             </div>
           </article>
           <article class="event-card">
-            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>5</strong></div>
+            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>12</strong></div>
             <div>
-              <h3>11th Annual Port Moody Christmas Craft Fair</h3>
-              <p>Sat, 10&#160;AM&#8211;4&#160;PM &#183; City Hall</p>
+              <h3>Steelin&#8217; in the Years &#8212; Tribute to Steely Dan</h3>
+              <p>Sat, 7:30&#160;PM &#183; Inlet Theatre</p>
             </div>
           </article>
           <article class="event-card">
-            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>5</strong></div>
-            <div>
-              <h3>Parade of Lights</h3>
-              <p>Sat, 5&#160;PM &#183; Downtown Port Coquitlam</p>
-            </div>
-          </article>
-          <article class="event-card">
-            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>6</strong></div>
+            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>13</strong></div>
             <div>
               <h3>Holiday Tea on The Train</h3>
               <p>Sun, 11&#160;AM &#183; Port Moody Station Museum</p>
             </div>
           </article>
           <article class="event-card">
-            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>11</strong></div>
+            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>13</strong></div>
             <div>
-              <h3>Port Moody Film Society Presents: The Mole Agent</h3>
-              <p>Fri, 7:30&#160;PM &#183; Inlet Theatre</p>
+              <h3>Ska-la-la-la-la All Ages Christmas Sing-a-Long</h3>
+              <p>Sun, 4&#160;PM &#183; Inlet Theatre</p>
+            </div>
+          </article>
+          <article class="event-card">
+            <div class="event-date" aria-hidden="true"><span>Dec</span><strong>19</strong></div>
+            <div>
+              <h3>Inlet Music Series: O Come all Ye Soulful</h3>
+              <p>Sat, 7:30&#160;PM &#183; Inlet Theatre</p>
             </div>
           </article>
         </div>
@@ -682,7 +671,7 @@
           document.getElementById('wx-days').innerHTML=days;
           band.hidden=false;
         })
-        .catch(function(){/* stays hidden when the forecast cannot load */});
+        .catch(function(){var sec=document.getElementById('weather-sec');if(sec)sec.style.display='none';});
     })();
   </script>
 </body>
