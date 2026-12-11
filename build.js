@@ -112,7 +112,7 @@ function storyPage(old) {
   const url = `${ORIGIN}/stories/${dslug}.html`;
   const desc = a.desc ? String(a.desc).replace(/\s+/g, ' ').trim() : metaDesc(a.body[0] || a.title);
   const title = `${a.title} — Port Moody Pulse`;
-  const paras = a.body.map(p => `      <p>${esc(p)}</p>`).join('\n');
+  const paras = a.body.map(p => p.startsWith('## ') ? `      <h2>${esc(p.slice(3))}</h2>` : `      <p>${esc(p)}</p>`).join('\n');
   const known = KNOWN_DATES[old];
   const ld = {
     '@context': 'https://schema.org',
