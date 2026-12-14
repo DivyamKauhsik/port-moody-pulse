@@ -560,7 +560,7 @@ var SECTIONS=[['Start here: pick your path','#paths','path moved kids dog commut
 ['Contribute and subscribe','#contribute','nominate correct subscribe newsletter instagram facebook question'],
 ['Sources and photo credits','#sources','sources credits checked verified photos']];
 function applyFilter(){var n=0,total=0;document.querySelectorAll('.card').forEach(function(d){total++;
-var ok=(!activePath||d.dataset.paths.split(' ').indexOf(activePath)>-1)&&(activeCat==='All'||d.dataset.cat===activeCat)&&(!query||d.dataset.text.indexOf(query)>-1);
+var ok=(!activePath||d.dataset.paths.split(' ').indexOf(activePath)>-1)&&(activeCat==='All'||d.dataset.cat===activeCat)&&(!query||query.split(/\s+/).every(function(w){return d.dataset.text.indexOf(w)>-1}));
 d.classList.toggle('hide',!ok);if(ok)n++});
 $('noResult').style.display=n?'none':'block';
 var bits=[n+' of '+total+' guide cards shown'];
