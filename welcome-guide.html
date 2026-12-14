@@ -529,7 +529,7 @@ function $(id){return document.getElementById(id)}
 /* paths */
 PATHS.forEach(function(p,i){var b=document.createElement('button');b.className='path';b.setAttribute('aria-pressed','false');b.dataset.path=p.id;
 b.innerHTML='<span class="num">0'+(i+1)+'</span><b>'+p.t+'</b><span>'+p.s+'</span>';
-b.onclick=function(){activePath=(activePath===p.id)?null:p.id;
+b.onclick=function(){activeCat='All';query='';$('q').value='';document.querySelectorAll('#catFilters .layer').forEach(function(x){x.setAttribute('aria-pressed',x.textContent==='All'?'true':'false')});activePath=(activePath===p.id)?null:p.id;
 document.querySelectorAll('.path').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.path===activePath?'true':'false')});
 $('pathNote').innerHTML=activePath?('Showing picks for: '+p.t+'. <a href="#guide">Jump to the filtered guide</a>, or tap the path again for everything.'):'Showing the whole guide.';
 applyFilter()};
@@ -540,7 +540,7 @@ d.dataset.text=(c.t+' '+c.b+' '+c.c+' '+c.p+' '+(c.c==='Pets'?'pet pets dog dogs
 d.innerHTML=(c.img?'<img src="images/welcome/'+c.img+'" alt="'+c.alt+'" loading="lazy"><div class="cap">'+c.cap+'</div>':'')+'<div class="body"><span class="cat">'+c.c+'</span><h3>'+c.t+'</h3><div>'+(c.b.indexOf('<ul>')===0?c.b:'<p>'+c.b+'</p>')+'</div><div>'+(c.r?'<span class="pill res">Resident-reported · verify before you go</span>':'')+c.tags.map(function(t){return '<span class="pill">'+t+'</span>'}).join('')+'</div>'+(c.f?'<div class="foot">'+c.f+'</div>':'')+'</div>';
 $('cards').appendChild(d)});
 CATS.forEach(function(cat){var b=document.createElement('button');b.className='layer';b.textContent=cat;b.setAttribute('aria-pressed',cat==='All'?'true':'false');
-b.onclick=function(){activeCat=cat;document.querySelectorAll('#catFilters .layer').forEach(function(x){x.setAttribute('aria-pressed',x.textContent===cat?'true':'false')});applyFilter()};
+b.onclick=function(){activePath=null;$('pathNote').textContent='Showing the whole guide.';document.querySelectorAll('.path').forEach(function(x){x.setAttribute('aria-pressed','false')});query='';$('q').value='';activeCat=cat;document.querySelectorAll('#catFilters .layer').forEach(function(x){x.setAttribute('aria-pressed',x.textContent===cat?'true':'false')});applyFilter()};
 $('catFilters').appendChild(b)});
 var SECTIONS=[['Start here: pick your path','#paths','path moved kids dog commute meet rain neighbour'],
 ['7 / 30 / 90 day checklist','#checklist','checklist settle bins library urgent care bear'],
