@@ -636,7 +636,7 @@ scrollToEl(box,'nearest')};
 var layers=['All','Neighbourhoods','Trails','Eat & drink','Transit','Family','Essentials'];
 layers.forEach(function(l){var b=document.createElement('button');b.className='layer';b.textContent=l;b.setAttribute('aria-pressed',l==='All'?'true':'false');
 b.onclick=function(){document.querySelectorAll('#layers .layer').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-PINS.forEach(function(p){if(p.marker){if(l==='All'||p.layer===l)p.marker.addTo(window._pulseMap);else window._pulseMap.removeLayer(p.marker)});var first=PINS.filter(function(p){return l==='All'||p.layer===l})[0];if(first)showPin(first)};
+PINS.forEach(function(p){if(p.marker){if(l==='All'||p.layer===l)p.marker.addTo(window._pulseMap);else window._pulseMap.removeLayer(p.marker)}});var first=PINS.filter(function(p){return l==='All'||p.layer===l})[0];if(first)showPin(first)};
 $('layers').appendChild(b)});
 function showPin(p){document.querySelectorAll('.pin').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.id===p.id?'true':'false')});
 $('pinDetail').innerHTML='<div class="dbody"><span class="tag">'+p.layer+' · '+p.tag+'</span><h3>'+p.t+'</h3><p>'+p.b+'</p><p class="small" style="color:#a9beb8">Confirm hours and rules before you go.</p></div>'}
