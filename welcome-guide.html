@@ -526,7 +526,7 @@ applyFilter()};
 $('pathBtns').appendChild(b)});
 /* cards */
 CARDS.forEach(function(c){var d=document.createElement('article');d.className='card';d.dataset.cat=c.c;d.dataset.paths=c.p;
-d.dataset.text=(c.t+' '+c.b+' '+c.c+' '+c.p+' '+(c.c==='Pets'?'pet pets dog dogs cat cats grooming groomer sitting sitter boarding daycare walking walker trail trails off-leash vet vets':'')+' '+(c.c==='Family'?'school schools kids children childcare':'')+' '+(c.c==='Basics'?'bus buses transit commute parking':'').replace(/<[^>]+>/g,' ').toLowerCase();
+d.dataset.text=(c.t+' '+c.b+' '+c.c+' '+c.p+' '+(c.c==='Pets'?'pet pets dog dogs cat cats grooming groomer sitting sitter boarding daycare walking walker trail trails off-leash vet vets':'')+' '+(c.c==='Family'?'school schools kids children childcare':'')+' '+(c.c==='Basics'?'bus buses transit commute parking':'')).replace(/<[^>]+>/g,' ').toLowerCase();
 d.innerHTML=(c.img?'<img src="images/welcome/'+c.img+'" alt="'+c.alt+'" loading="lazy"><div class="cap">'+c.cap+'</div>':'')+'<div class="body"><span class="cat">'+c.c+'</span><h3>'+c.t+'</h3><div>'+(c.b.indexOf('<ul>')===0?c.b:'<p>'+c.b+'</p>')+'</div><div>'+(c.r?'<span class="pill res">Resident-reported · verify before you go</span>':'')+c.tags.map(function(t){return '<span class="pill">'+t+'</span>'}).join('')+'</div>'+(c.f?'<div class="foot">'+c.f+'</div>':'')+'</div>';
 $('cards').appendChild(d)});
 CATS.forEach(function(cat){var b=document.createElement('button');b.className='layer';b.textContent=cat;b.setAttribute('aria-pressed',cat==='All'?'true':'false');
