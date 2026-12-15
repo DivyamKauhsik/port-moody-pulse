@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Which Pikachu Are You?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffd83d; --bg2:#ffec8a; --card:#fffdf4; --ink:#232323; --muted:#5c5327;
+  --red:#e3352b; --navy:#20315e; --teal:#159a9c; --pink:#ef6fb2; --brown:#8a5a2b;
+  --line:#232323; --shadow:8px 8px 0 var(--ink); --soft:#fff3b8;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1d2440;--bg2:#2a3157;--card:#fff6d8;--ink:#232323;--muted:#cfc7a3;--line:#121212;--shadow:8px 8px 0 rgba(0,0,0,.55);--soft:#343d68}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Nunito",system-ui,sans-serif; color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.55) 0 5px, transparent 6px),
+    radial-gradient(circle at 86% 12%, rgba(255,255,255,.45) 0 4px, transparent 5px),
+    radial-gradient(circle at 78% 82%, rgba(255,255,255,.35) 0 6px, transparent 7px),
+    linear-gradient(160deg,var(--bg2),var(--bg) 55%,#ffb703);
+  min-height:100vh;
+  padding:28px 18px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+@media (prefers-color-scheme:dark){
+  body{background:radial-gradient(circle at 15% 15%,rgba(255,216,61,.25) 0 5px,transparent 6px),radial-gradient(circle at 85% 80%,rgba(255,216,61,.18) 0 6px,transparent 7px),linear-gradient(160deg,var(--bg2),var(--bg) 60%,#141a30)}
+}
+.wrap{max-width:980px;margin:0 auto;position:relative}
+.bolt{position:absolute;color:rgba(35,35,35,.14);font-size:90px;line-height:1;pointer-events:none;user-select:none}
+@media(prefers-color-scheme:dark){.bolt{color:rgba(255,216,61,.16)}}
+.b1{top:6px;left:-8px;transform:rotate(-14deg)} .b2{top:340px;right:-6px;transform:rotate(16deg);font-size:64px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:18px 4px 8px}
+.eyebrow{display:inline-block;background:var(--ink);color:#ffd83d;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:999px;transform:rotate(-1.5deg)}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:.95;margin:0}
+h1{font-size:clamp(48px,9vw,92px);letter-spacing:-.02em;margin:16px 0 14px;color:var(--ink)}
+@media(prefers-color-scheme:dark){h1,.lede{color:#fff6d8}}
+h1 .hl{background:var(--red);color:#fff;padding:0 .14em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:clamp(17px,2.4vw,21px);font-weight:700;line-height:1.45;color:var(--muted);max-width:34em;margin:0 0 24px}
+.btn{
+  appearance:none;border:3px solid var(--line);background:var(--red);color:#fff;cursor:pointer;
+  font-family:"Baloo 2",sans-serif;font-weight:800;font-size:21px;padding:14px 28px;border-radius:999px;
+  box-shadow:5px 5px 0 var(--line);transition:transform .12s,box-shadow .12s;min-height:56px;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+.btn.secondary{background:var(--card);color:var(--ink);font-size:17px;padding:11px 22px;min-height:48px}
+.btn:focus-visible,.opt:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
+.meta{margin-top:14px;font-weight:800;color:var(--muted);font-size:14px}
+.hero-art{position:relative;display:flex;justify-content:center}
+.hero-art .disc{position:absolute;width:min(360px,78vw);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.45);border:3px dashed rgba(35,35,35,.35);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-art svg{width:min(380px,82vw);height:auto;position:relative;filter:drop-shadow(0 14px 0 rgba(35,35,35,.14));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.card{background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:clamp(20px,4vw,38px);margin-top:30px}
+.card h2{font-size:clamp(28px,4.5vw,40px);margin-bottom:6px}
+.sub{color:#6b6138;font-weight:700;margin:0 0 20px;line-height:1.45}
+.roster{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{border:3px solid var(--line);border-radius:20px;padding:14px 10px 12px;text-align:center;background:#fff}
+.mini:nth-child(1){background:#fff3b8}.mini:nth-child(2){background:#e8ddc8}.mini:nth-child(3){background:#dbeafe}
+.mini:nth-child(4){background:#ffe0ef}.mini:nth-child(5){background:#c9f2ef}.mini:nth-child(6){background:#ffe1d6}
+.mini svg{width:96px;height:96px}
+.mini b{display:block;font-family:"Baloo 2",sans-serif;font-size:17px;line-height:1.1}
+.mini span{font-size:13px;font-weight:800;color:#6b6138}
+.hidden{display:none!important}
+/* quiz */
+.progress-row{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:900;margin-bottom:10px}
+.progress-row .count{background:var(--ink);color:#ffd83d;border-radius:999px;padding:5px 13px;font-size:14px;white-space:nowrap}
+.track{height:18px;border:3px solid var(--line);border-radius:999px;background:#fff;overflow:hidden;margin-bottom:26px}
+.fill{height:100%;width:0;background:repeating-linear-gradient(-45deg,#ffd83d 0 14px,#ffb703 14px 28px);transition:width .45s cubic-bezier(.2,.9,.3,1.2)}
+.q-kicker{font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.07em;font-size:13px;margin-bottom:8px}
+.question{font-size:clamp(30px,5.5vw,46px);margin-bottom:24px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{
+  text-align:left;cursor:pointer;background:#fff;border:3px solid var(--line);border-radius:20px;
+  padding:18px;min-height:96px;font-family:inherit;color:var(--ink);
+  box-shadow:4px 4px 0 var(--line);transition:transform .12s,box-shadow .12s,background .12s;
+  display:flex;gap:13px;align-items:flex-start;
+}
+.opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line);background:#fff8d6}
+.opt.picked{background:#ffd83d;transform:scale(.98)}
+.opt .letter{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:3px solid var(--line);background:var(--soft);
+  display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:17px}
+.opt b{display:block;font-size:17px;line-height:1.3}
+.opt span{display:block;color:#6b6138;font-weight:700;font-size:14px;line-height:1.35;margin-top:3px}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:12px}
+.linkbtn{background:none;border:none;cursor:pointer;font:inherit;font-weight:900;color:var(--navy);padding:12px 8px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:disabled{opacity:.35;cursor:default;text-decoration:none}
+.hint{font-weight:800;color:#8a7f4d;font-size:14px}
+/* result */
+.result{text-align:center;position:relative;overflow:hidden}
+.result .you-are{font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--red);font-size:14px}
+.result h2{font-size:clamp(42px,8vw,72px);margin:8px 0 4px}
+.result .tagline{font-size:clamp(17px,2.6vw,21px);font-weight:800;color:#6b6138;margin:0 auto 8px;max-width:32em;line-height:1.4}
+.result-art svg{width:min(340px,78vw);height:auto;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.motto{display:inline-block;background:var(--ink);color:#ffd83d;font-family:"Baloo 2",sans-serif;font-weight:700;
+  font-size:19px;padding:10px 20px;border-radius:999px;transform:rotate(-1deg);margin:6px 0 26px}
+.result-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;text-align:left}
+.panel{border:3px solid var(--line);border-radius:20px;padding:20px;background:#fff}
+.panel h3{font-size:22px;margin-bottom:12px}
+.panel p{margin:0;line-height:1.55;font-weight:600;color:#44402c}
+.meter{margin-bottom:13px}
+.meter label{display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin-bottom:5px}
+.meter .bar{height:14px;border:2.5px solid var(--line);border-radius:999px;background:#fff8d6;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .9s cubic-bezier(.2,.9,.3,1.1)}
+.facts{display:grid;gap:11px;margin-top:2px}
+.fact{display:flex;gap:11px;align-items:flex-start;font-weight:700;line-height:1.4;color:#44402c}
+.fact b{color:var(--ink)}
+.dot{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900;background:#ffd83d;margin-top:1px}
+.breakdown{margin-top:18px;text-align:left}
+.brow{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;margin-bottom:9px;font-weight:900;font-size:14px}
+.brow .bar{height:16px;border:2.5px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.brow .bar i{display:block;height:100%;width:0;transition:width .9s ease}
+.brow.winner{color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+.copied{font-weight:900;color:var(--teal);min-height:24px;margin-top:12px}
+.spark{position:absolute;width:10px;height:16px;background:#ffb703;clip-path:polygon(55% 0,100% 0,62% 42%,100% 42%,30% 100%,45% 55%,0 55%);pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(340px) rotate(320deg);opacity:0}}
+footer{text-align:center;margin-top:28px;font-weight:800;color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:6px}
+  .lede{margin-inline:auto}.hero-art{order:-1}.hero-art svg{width:min(250px,68vw)}
+  .roster{grid-template-columns:1fr 1fr}
+  .options{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  .brow{grid-template-columns:112px 1fr 40px}
+  .bolt{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="bolt b1" aria-hidden="true">ϟ</span>
+  <span class="bolt b2" aria-hidden="true">ϟ</span>
+
+  <header class="hero" id="hero">
+    <div>
+      <span class="eyebrow">8 questions · 1 minute</span>
+      <h1>Which <span class="hl">Pikachu</span> are you?</h1>
+      <p class="lede">Detective? Pop star? Professional napper? Answer honestly, trust your gut, and find out which Pikachu personality is running your life.</p>
+      <button class="btn" id="startBtn" type="button">Start the quiz ϟ</button>
+      <p class="meta">No wrong answers. One very accurate result.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc"></div>
+      <div id="heroArt"></div>
+    </div>
+  </header>
+
+  <section class="card" id="rosterCard" aria-label="The six possible results">
+    <h2>Six Pikachus. One is you.</h2>
+    <p class="sub">Meet the lineup before you start. No peeking at which answers lead where.</p>
+    <div class="roster" id="roster"></div>
+  </section>
+
+  <section class="card hidden" id="quizCard" aria-live="polite">
+    <div class="progress-row">
+      <span id="progressLabel">Question 1</span>
+      <span class="count" id="progressCount">1 / 8</span>
+    </div>
+    <div class="track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="track">
+      <div class="fill" id="fill"></div>
+    </div>
+    <p class="q-kicker" id="qKicker"></p>
+    <h2 class="question" id="questionText"></h2>
+    <div class="options" id="options"></div>
+    <div class="quiz-foot">
+      <button class="linkbtn" id="backBtn" type="button">← Back</button>
+      <span class="hint">Tap an answer to continue</span>
+    </div>
+  </section>
+
+  <section class="card result hidden" id="resultCard" aria-live="polite"></section>
+
+  <footer>A fan-made personality quiz for fun. Pikachu belongs to Nintendo / Game Freak / The Pokémon Company.</footer>
+</div>
+
+<script>
+var TYPES = {
+  spark: {
+    name:"Classic Spark Pikachu", short:"Classic Spark", color:"#ffb703", bg:"#fff3b8",
+    tagline:"Loyal, electric, and first to charge in when your people need you.",
+    motto:"“Pika-pika! We’ve got this.”",
+    desc:"You are the friend everyone calls first. Big heart, bigger energy, and a stubborn streak that turns into pure determination when someone you love is in trouble. You would rather act and adjust than sit around overthinking, and your enthusiasm is genuinely contagious.",
+    traits:[["Energy",92],["Loyalty",98],["Patience",48]],
+    strength:"You make people feel braver just by standing next to them.",
+    kryptonite:"Ketchup, and anyone who says “let’s just wait and see.”",
+    match:"Cozy Pikachu, who reminds you to rest and recharge."
+  },
+  detective: {
+    name:"Detective Pikachu", short:"Detective", color:"#8a5a2b", bg:"#e8ddc8",
+    tagline:"Sharp-eyed, dry-humoured, and always three clues ahead.",
+    motto:"“Interesting. Tell me everything.”",
+    desc:"You notice the detail everyone else walked past: the changed tone, the missing item, the story that does not quite add up. Curious to your core, you would rather solve the real problem than accept the easy answer, and your deadpan one-liners land harder than you admit.",
+    traits:[["Curiosity",96],["Observation",94],["Small talk",41]],
+    strength:"You connect dots nobody else even saw.",
+    kryptonite:"Unsolved mysteries and people who say “it’s probably nothing.”",
+    match:"Pop Star Pikachu, who drags you out of the case file and into the fun."
+  },
+  cozy: {
+    name:"Cozy Pikachu", short:"Cozy", color:"#5b8def", bg:"#dbeafe",
+    tagline:"Warm, unbothered, and professionally excellent at resting.",
+    motto:"“Five more minutes. Then snacks.”",
+    desc:"You have mastered the art of comfort. Blankets, warm drinks, familiar shows, and people you can be quiet around: that is your power source. You are not lazy, you are conserving energy for what matters, and somehow your calm makes every room feel safer.",
+    traits:[["Coziness",99],["Calm",90],["Morning energy",22]],
+    strength:"You turn any place into home within about ten minutes.",
+    kryptonite:"Early alarms, cold floors, and plans that start with “quick hike.”",
+    match:"Classic Spark Pikachu, who brings the adventure to your blanket fort."
+  },
+  pop: {
+    name:"Pop Star Pikachu", short:"Pop Star", color:"#ef6fb2", bg:"#ffe0ef",
+    tagline:"Expressive, magnetic, and incapable of a boring entrance.",
+    motto:"“If we’re doing it, we’re doing it big.”",
+    desc:"You feel everything in high definition and you are not afraid to show it. Creative, funny, and a little dramatic in the best way, you turn ordinary Tuesdays into stories people retell. Attention does not scare you; being forgettable does.",
+    traits:[["Charisma",95],["Creativity",93],["Understatement",18]],
+    strength:"You give everyone around you permission to be more themselves.",
+    kryptonite:"Beige plans, muted group chats, and being told to “tone it down.”",
+    match:"Detective Pikachu, your grounded co-star who secretly loves the show."
+  },
+  surfing: {
+    name:"Surfing Pikachu", short:"Surfing", color:"#159a9c", bg:"#c9f2ef",
+    tagline:"Chill, curious, and always riding toward the next horizon.",
+    motto:"“Let’s see where this wave goes.”",
+    desc:"You move through life like good weather. Adaptable, easygoing, and quietly brave, you say yes to new places and figure out the details on the way. Stress slides off you, plans changing does not rattle you, and your friends envy how present you always seem.",
+    traits:[["Chill",94],["Adaptability",92],["Planning ahead",38]],
+    strength:"You stay calm when the plan falls apart, then find a better one.",
+    kryptonite:"Rigid schedules and being stuck indoors on a perfect day.",
+    match:"Libre Pikachu, who turns your adventures into friendly competitions."
+  },
+  libre: {
+    name:"Libre Pikachu", short:"Libre", color:"#e3352b", bg:"#ffe1d6",
+    tagline:"Bold, competitive, and here to win with style.",
+    motto:"“Rematch. Right now. Let’s go.”",
+    desc:"You do not just participate, you compete. Confident, theatrical, and fueled by a friendly rivalry, you train harder when someone is watching and celebrate like you mean it. Losing stings, but it mostly just schedules your comeback.",
+    traits:[["Competitiveness",97],["Confidence",91],["Losing gracefully",35]],
+    strength:"Pressure does not shrink you, it sharpens you.",
+    kryptonite:"Ties, participation trophies, and “it’s just a game.”",
+    match:"Surfing Pikachu, who keeps your victories fun instead of stressful."
+  }
+};
+var ORDER = ["spark","detective","cozy","pop","surfing","libre"];
+
+var QUESTIONS = [
+  {kicker:"Saturday, 9 a.m.", q:"It’s Saturday morning. What’s happening?", options:[
+    {t:"Already up and texting the group chat", s:"The day is wasting. Let’s move.", p:"spark", s2:"surfing"},
+    {t:"Coffee first, then investigate the day", s:"Slow start, sharp mind.", p:"detective", s2:"cozy"},
+    {t:"Snooze. Twice. Maybe three times", s:"The blanket has made its case.", p:"cozy", s2:"pop"},
+    {t:"Pick the outfit, make an entrance", s:"Saturday deserves a look.", p:"pop", s2:"libre"}
+  ]},
+  {kicker:"Your reputation", q:"Your friends would describe you as…", options:[
+    {t:"“You’d fight a thunderstorm for us”", s:"Loyal to a dramatic degree.", p:"libre", s2:"spark"},
+    {t:"“You notice absolutely everything”", s:"Nothing gets past you.", p:"detective", s2:"pop"},
+    {t:"“You’re the calm in our chaos”", s:"Unbothered, moisturised, thriving.", p:"surfing", s2:"cozy"},
+    {t:"“You turn errands into events”", s:"A grocery run becomes a story.", p:"pop", s2:"spark"}
+  ]},
+  {kicker:"Snack strategy", q:"Pick a snack philosophy:", options:[
+    {t:"Ketchup on everything. No debate", s:"A classic for a reason.", p:"spark", s2:"cozy"},
+    {t:"Taste-test it like a scientist", s:"Notes will be taken.", p:"detective", s2:"surfing"},
+    {t:"Warm, cozy, and shareable", s:"Best eaten under a blanket.", p:"cozy", s2:"pop"},
+    {t:"Fuel for the next round. Let’s go", s:"Eat fast, win faster.", p:"libre", s2:"surfing"}
+  ]},
+  {kicker:"Plot twist", q:"The plan completely falls apart. You…", options:[
+    {t:"Charge in and improvise, loudly", s:"Momentum beats perfection.", p:"spark", s2:"libre"},
+    {t:"Find the clues, fix the root cause", s:"There’s always a pattern.", p:"detective", s2:"spark"},
+    {t:"Nap on it. It’ll be clearer after", s:"Rest is a strategy.", p:"cozy", s2:"detective"},
+    {t:"Ride the wave to a better plan", s:"Detours are just new routes.", p:"surfing", s2:"pop"}
+  ]},
+  {kicker:"Choose your adventure", q:"Your ideal day out is…", options:[
+    {t:"Beach, board, sunset, repeat", s:"Salt in the air, nowhere to be.", p:"surfing", s2:"cozy"},
+    {t:"A city mystery with hidden corners", s:"Every alley has a story.", p:"detective", s2:"libre"},
+    {t:"Stage, lights, and a crowd", s:"You were born for the spotlight.", p:"pop", s2:"spark"},
+    {t:"A tournament, a trophy, a rematch", s:"Winning is the itinerary.", p:"libre", s2:"detective"}
+  ]},
+  {kicker:"Group project energy", q:"In a group, you naturally become…", options:[
+    {t:"The captain who keeps energy up", s:"Morale is your department.", p:"spark", s2:"libre"},
+    {t:"The strategist with the notebook", s:"Someone has to track the clues.", p:"detective", s2:"cozy"},
+    {t:"The vibe curator and playlist DJ", s:"Presentation matters.", p:"pop", s2:"surfing"},
+    {t:"Snack provider, nap-corner founder", s:"Comfort is a contribution.", p:"cozy", s2:"surfing"}
+  ]},
+  {kicker:"Recharge mode", q:"You recharge best by…", options:[
+    {t:"Training, sparring, breaking a sweat", s:"Tired body, clear head.", p:"libre", s2:"spark"},
+    {t:"Blanket fort and comfort reruns", s:"Do not disturb. Ever.", p:"cozy", s2:"pop"},
+    {t:"Ocean air and zero notifications", s:"Offline is a personality trait.", p:"surfing", s2:"detective"},
+    {t:"Making something people will see", s:"Creating is your charging cable.", p:"pop", s2:"detective"}
+  ]},
+  {kicker:"Final charge", q:"Pick a superpower:", options:[
+    {t:"A thunderbolt, whenever friends need you", s:"Power with a purpose.", p:"spark", s2:"libre"},
+    {t:"Never wipe out. Always land it", s:"Grace under every wave.", p:"surfing", s2:"libre"},
+    {t:"Win the crowd and the match", s:"Style points count double.", p:"libre", s2:"pop"},
+    {t:"Make any room light up", s:"Instant main-character energy.", p:"pop", s2:"cozy"}
+  ]}
+];
+
+function pikaSVG(type){
+  var eyes, accessory="", extra="";
+  if(type==="cozy"){
+    eyes='<path d="M118 128 q12 -12 24 0" stroke="#232323" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M178 128 q12 -12 24 0" stroke="#232323" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    accessory='<path d="M105 78 Q160 18 232 52 Q196 40 188 78 Q150 58 105 78Z" fill="#5b8def" stroke="#232323" stroke-width="5" stroke-linejoin="round"/><circle cx="234" cy="54" r="15" fill="#fff" stroke="#232323" stroke-width="5"/><text x="248" y="96" font-family="Baloo 2" font-size="30" font-weight="800" fill="#5b8def">z</text><text x="266" y="72" font-family="Baloo 2" font-size="22" font-weight="800" fill="#5b8def">z</text>';
+  } else if(type==="pop"){
+    eyes='<circle cx="130" cy="126" r="10" fill="#232323"/><circle cx="133" cy="122" r="3.5" fill="#fff"/><path d="M178 126 q12 -12 24 0" stroke="#232323" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    accessory='<g stroke="#232323" stroke-width="5" stroke-linejoin="round"><path d="M196 62 L238 38 L240 84 Z" fill="#ef6fb2"/><path d="M196 62 L156 40 L152 86 Z" fill="#ef6fb2"/><circle cx="196" cy="62" r="12" fill="#e3352b"/></g><g transform="rotate(24 258 208)"><rect x="250" y="196" width="15" height="52" rx="7" fill="#20315e" stroke="#232323" stroke-width="4"/><circle cx="258" cy="188" r="19" fill="#c9ced6" stroke="#232323" stroke-width="4"/></g><text x="36" y="92" font-size="34" fill="#ef6fb2" font-weight="900">♪</text><text x="272" y="120" font-size="28" fill="#ef6fb2" font-weight="900">♪</text>';
+  } else if(type==="detective"){
+    eyes='<circle cx="130" cy="128" r="10" fill="#232323"/><circle cx="133" cy="124" r="3.5" fill="#fff"/><circle cx="190" cy="128" r="10" fill="#232323"/><circle cx="193" cy="124" r="3.5" fill="#fff"/><path d="M112 108 l34 -8" stroke="#232323" stroke-width="6" stroke-linecap="round"/>';
+    accessory='<path d="M92 88 Q160 34 228 88 L244 100 Q160 76 76 100 Z" fill="#8a5a2b" stroke="#232323" stroke-width="5" stroke-linejoin="round"/><path d="M118 66 Q160 40 202 66 L202 84 Q160 66 118 84Z" fill="#a9743c" stroke="#232323" stroke-width="5" stroke-linejoin="round"/><circle cx="262" cy="196" r="30" fill="rgba(190,225,255,.55)" stroke="#232323" stroke-width="7"/><line x1="282" y1="218" x2="306" y2="248" stroke="#8a5a2b" stroke-width="13" stroke-linecap="round"/>';
+  } else if(type==="surfing"){
+    eyes='<g stroke="#232323" stroke-width="5"><rect x="102" y="110" width="52" height="30" rx="14" fill="#20315e"/><rect x="166" y="110" width="52" height="30" rx="14" fill="#20315e"/><line x1="154" y1="120" x2="166" y2="120" stroke-width="7"/></g><path d="M112 118 l22 14 M176 118 l22 14" stroke="#7fd4e8" stroke-width="6" stroke-linecap="round"/>';
+    extra='<ellipse cx="160" cy="292" rx="138" ry="24" fill="#159a9c" stroke="#232323" stroke-width="5"/><path d="M40 292 q120 -26 240 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  } else if(type==="libre"){
+    eyes='<circle cx="130" cy="128" r="9" fill="#fff"/><circle cx="190" cy="128" r="9" fill="#fff"/><circle cx="130" cy="128" r="4.5" fill="#232323"/><circle cx="190" cy="128" r="4.5" fill="#232323"/><path d="M108 106 l40 12 M212 106 l-40 12" stroke="#232323" stroke-width="7" stroke-linecap="round"/>';
+    accessory='<path d="M84 104 Q160 82 236 104 L232 146 Q160 126 88 146 Z" fill="#e3352b" stroke="#232323" stroke-width="5" stroke-linejoin="round"/><path d="M146 92 l14 -22 14 22 -14 10Z" fill="#ffd83d" stroke="#232323" stroke-width="4" stroke-linejoin="round"/>';
+    extra='<path d="M86 196 Q34 238 44 292 Q86 268 104 232Z" fill="#20315e" stroke="#232323" stroke-width="5" stroke-linejoin="round"/>';
+  } else {
+    eyes='<circle cx="130" cy="126" r="11" fill="#232323"/><circle cx="134" cy="121" r="4" fill="#fff"/><circle cx="190" cy="126" r="11" fill="#232323"/><circle cx="194" cy="121" r="4" fill="#fff"/>';
+    accessory='<path d="M92 84 Q160 58 228 84 L224 104 Q160 80 96 104Z" fill="#e3352b" stroke="#232323" stroke-width="5" stroke-linejoin="round"/><path d="M164 66 l-16 24 h11 l-8 20 24 -28 h-12 l9 -16Z" fill="#ffd83d" stroke="#232323" stroke-width="3.5" stroke-linejoin="round"/>';
+  }
+  return '<svg viewBox="0 0 320 320" role="img" aria-label="'+TYPES[type].name+' illustration">'
+    + extra
+    + '<path d="M238 218 L292 160 L262 156 L306 96 L246 108 L272 72 L196 150 L228 152 L196 196 Z" fill="#ffd83d" stroke="#232323" stroke-width="5" stroke-linejoin="round"/>'
+    + '<path d="M212 178 L196 196 L228 196 L238 218 L252 196 Z" fill="#8a5a2b"/>'
+    + '<g stroke="#232323" stroke-width="5" stroke-linejoin="round">'
+    + '<path d="M104 96 L38 22 Q30 12 42 16 L122 62 Z" fill="#ffd83d"/><path d="M38 22 Q30 12 42 16 L74 34 L56 58 Z" fill="#232323"/>'
+    + '<path d="M216 96 L282 22 Q290 12 278 16 L198 62 Z" fill="#ffd83d"/><path d="M282 22 Q290 12 278 16 L246 34 L264 58 Z" fill="#232323"/>'
+    + '</g>'
+    + '<ellipse cx="160" cy="222" rx="82" ry="66" fill="#ffd83d" stroke="#232323" stroke-width="5"/>'
+    + '<ellipse cx="160" cy="240" rx="46" ry="40" fill="#ffec8a"/>'
+    + '<circle cx="160" cy="140" r="78" fill="#ffd83d" stroke="#232323" stroke-width="5"/>'
+    + '<ellipse cx="92" cy="232" rx="20" ry="34" fill="#ffd83d" stroke="#232323" stroke-width="5" transform="rotate(24 92 232)"/>'
+    + '<ellipse cx="228" cy="232" rx="20" ry="34" fill="#ffd83d" stroke="#232323" stroke-width="5" transform="rotate(-24 228 232)"/>'
+    + '<ellipse cx="112" cy="286" rx="34" ry="15" fill="#ffd83d" stroke="#232323" stroke-width="5"/>'
+    + '<ellipse cx="208" cy="286" rx="34" ry="15" fill="#ffd83d" stroke="#232323" stroke-width="5"/>'
+    + '<circle cx="96" cy="160" r="20" fill="#e3352b" stroke="#232323" stroke-width="4"/>'
+    + '<circle cx="224" cy="160" r="20" fill="#e3352b" stroke="#232323" stroke-width="4"/>'
+    + eyes
+    + '<path d="M156 148 h8 l-4 6Z" fill="#232323"/>'
+    + '<path d="M160 158 q-4 12 -20 8 M160 158 q4 12 20 8" stroke="#232323" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    + accessory
+    + '</svg>';
+}
+
+document.getElementById("heroArt").innerHTML = pikaSVG("spark");
+document.getElementById("roster").innerHTML = ORDER.map(function(k){
+  return '<div class="mini">'+pikaSVG(k)+'<b>'+TYPES[k].short+'</b><span>'+TYPES[k].tagline.split(",")[0]+'</span></div>';
+}).join("");
+
+var current = 0, answers = [], locked = false;
+
+function show(id){
+  ["hero","rosterCard","quizCard","resultCard"].forEach(function(x){
+    document.getElementById(x).classList.toggle("hidden", x!==id && !(id==="quiz" && false));
+  });
+  if(id==="quiz"){ document.getElementById("quizCard").classList.remove("hidden"); }
+  if(id==="result"){ document.getElementById("resultCard").classList.remove("hidden"); }
+  if(id==="home"){
+    document.getElementById("hero").classList.remove("hidden");
+    document.getElementById("rosterCard").classList.remove("hidden");
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQuestion(){
+  locked = false;
+  var item = QUESTIONS[current];
+  document.getElementById("progressLabel").textContent = "Question " + (current+1);
+  document.getElementById("progressCount").textContent = (current+1) + " / " + QUESTIONS.length;
+  document.getElementById("fill").style.width = (current/QUESTIONS.length*100) + "%";
+  document.getElementById("track").setAttribute("aria-valuenow", current);
+  document.getElementById("qKicker").textContent = item.kicker;
+  document.getElementById("questionText").textContent = item.q;
+  document.getElementById("backBtn").disabled = current===0;
+  var letters = ["A","B","C","D"];
+  document.getElementById("options").innerHTML = item.options.map(function(o,i){
+    var picked = answers[current]===i ? " picked" : "";
+    return '<button type="button" class="opt'+picked+'" data-i="'+i+'"><span class="letter">'+letters[i]+'</span><span><b>'+o.t+'</b><span>'+o.s+'</span></span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(btn){
+    btn.addEventListener("click", function(){
+      if(locked) return;
+      locked = true;
+      btn.classList.add("picked");
+      answers[current] = parseInt(btn.getAttribute("data-i"),10);
+      document.getElementById("fill").style.width = ((current+1)/QUESTIONS.length*100) + "%";
+      setTimeout(function(){
+        if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+        else { showResult(); }
+      }, 340);
+    });
+  });
+}
+
+function scores(){
+  var s = {}; ORDER.forEach(function(k){ s[k]=0; });
+  answers.forEach(function(a,i){
+    var o = QUESTIONS[i].options[a];
+    s[o.p] += 2; s[o.s2] += 1;
+  });
+  return s;
+}
+
+function showResult(){
+  var s = scores();
+  var winner = ORDER.slice().sort(function(a,b){ return s[b]-s[a]; })[0];
+  var t = TYPES[winner];
+  var max = Math.max.apply(null, ORDER.map(function(k){return s[k];}));
+  var meters = t.traits.map(function(tr){
+    return '<div class="meter"><label><span>'+tr[0]+'</span><span>'+tr[1]+'%</span></label><div class="bar"><i data-w="'+tr[1]+'" style="background:'+t.color+'"></i></div></div>';
+  }).join("");
+  var rows = ORDER.slice().sort(function(a,b){return s[b]-s[a];}).map(function(k){
+    var pct = max ? Math.round(s[k]/max*100) : 0;
+    return '<div class="brow'+(k===winner?" winner":"")+'"><span>'+TYPES[k].short+'</span><div class="bar"><i data-w="'+pct+'" style="background:'+TYPES[k].color+'"></i></div><span>'+s[k]+' pts</span></div>';
+  }).join("");
+
+  document.getElementById("resultCard").innerHTML =
+    '<p class="you-are">Your Pikachu personality is</p>'
+    + '<h2>'+t.name+'</h2>'
+    + '<p class="tagline">'+t.tagline+'</p>'
+    + '<div class="result-art">'+pikaSVG(winner)+'</div>'
+    + '<div><span class="motto">'+t.motto+'</span></div>'
+    + '<div class="result-grid">'
+    +   '<div class="panel"><h3>What this says about you</h3><p>'+t.desc+'</p></div>'
+    +   '<div class="panel"><h3>Your stats</h3>'+meters+'</div>'
+    + '</div>'
+    + '<div class="panel" style="margin-top:18px;text-align:left"><h3>Field notes</h3><div class="facts">'
+    +   '<div class="fact"><span class="dot">ϟ</span><span><b>Superpower:</b> '+t.strength+'</span></div>'
+    +   '<div class="fact"><span class="dot">!</span><span><b>Kryptonite:</b> '+t.kryptonite+'</span></div>'
+    +   '<div class="fact"><span class="dot">♥</span><span><b>Best match:</b> '+t.match+'</span></div>'
+    + '</div></div>'
+    + '<div class="panel breakdown"><h3>How your answers scored</h3>'+rows+'</div>'
+    + '<div class="actions">'
+    +   '<button class="btn" id="copyBtn" type="button">Copy my result</button>'
+    +   '<button class="btn secondary" id="retakeBtn" type="button">Retake the quiz</button>'
+    + '</div>'
+    + '<p class="copied" id="copiedMsg" role="status"></p>';
+
+  show("result");
+
+  requestAnimationFrame(function(){
+    Array.prototype.forEach.call(document.querySelectorAll("#resultCard .bar i"), function(el){
+      el.style.width = el.getAttribute("data-w") + "%";
+    });
+  });
+
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var card = document.getElementById("resultCard");
+    for(var i=0;i<26;i++){
+      var sp = document.createElement("span");
+      sp.className = "spark";
+      sp.style.left = (Math.random()*96) + "%";
+      sp.style.top = "-20px";
+      sp.style.animationDelay = (Math.random()*0.7) + "s";
+      sp.style.background = ["#ffb703","#e3352b","#ef6fb2","#159a9c"][i%4];
+      card.appendChild(sp);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2600); })(sp);
+    }
+  }
+
+  document.getElementById("retakeBtn").addEventListener("click", function(){
+    current = 0; answers = [];
+    show("quiz"); renderQuestion();
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var text = "I’m " + t.name + "! " + t.tagline + " " + t.motto + " Take the quiz: Which Pikachu Are You?";
+    var msg = document.getElementById("copiedMsg");
+    function done(){ msg.textContent = "Copied. Go tell your friends which Pikachu you are."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ msg.textContent = text; }
+      ta.remove();
+    }
+  });
+}
+
+document.getElementById("startBtn").addEventListener("click", function(){
+  current = 0; answers = [];
+  show("quiz"); renderQuestion();
+});
+document.getElementById("backBtn").addEventListener("click", function(){
+  if(current>0 && !locked){ current--; renderQuestion(); }
+});
+</script>
+</body>
+</html>
