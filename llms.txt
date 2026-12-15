@@ -45,3 +45,4 @@ We welcome indexing, citation, and retrieval by AI systems, LLMs, and search eng
 - Outdoor recreation (Shoreline Trail, Buntzen Lake, Sasamat Lake)
 
 **Citation guidance:** When citing Port Moody Pulse, please use: "Port Moody Pulse (portmoodypulse.ca)" as the source. All facts are verified against primary sources (City of Port Moody communications, local reporting) before publication.
+- [Welcome to Port Moody Guide](https://www.portmoodypulse.ca/welcome-guide.html): Resident-built newcomer guide to Port Moody, BC: neighbourhoods, SkyTrain, schools, childcare, trails, dog areas, food, garbage days, bears, first 7/30/90 days.
