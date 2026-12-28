@@ -191,8 +191,8 @@ function drawShare(){
   x.fillStyle="#fffdf6";x.beginPath();x.roundRect(cx,470,260,390,18);x.fill();
   x.strokeStyle="#EAA93C";x.lineWidth=3;x.stroke();
   const aim=ARTIMG[D[c][0]]; if(aim&&aim.complete&&aim.naturalWidth){x.save();x.beginPath();x.roundRect(cx+14,484,232,210,12);x.clip();x.drawImage(aim,cx+14,484,232,210);x.restore()}else{x.fillStyle="#102F2F";x.font="600 92px Newsreader, Georgia, serif";x.fillText(D[c][1],cx+130,620)}
-  x.font="600 40px Newsreader, Georgia, serif";
-  const words=D[c][0].split(" ");let line="",yy=720;
+  x.fillStyle="#102F2F";x.font="600 40px Newsreader, Georgia, serif";
+  const words=D[c][0].split(" ");let line="",yy=750;
   words.forEach(w=>{if((line+" "+w).trim().length>13){x.fillText(line.trim(),cx+130,yy);yy+=48;line=w}else line+=" "+w});
   x.fillText(line.trim(),cx+130,yy);
   x.fillStyle="#EAA93C";x.font="700 25px Inter, sans-serif";x.fillText(["JAN – APR","MAY – AUG","SEP – DEC"][i],cx+130,935);
