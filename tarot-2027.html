@@ -174,7 +174,7 @@ function render(){
   +`<div class="summary"><h3>Your year, in one story</h3><p>${summaryText()}</p></div>`;
 }
 function readingText(){
- return "My three cards for 2027 ("+FOCUS_LABEL[focus]+"):\n"+picks.map((c,i)=>W[i]+": "+D[c][0]).join("\n")+"\n\n"+summaryText()+"\n\nCheck yours here: https://portmoodypulse.ca/tarot-2027.html\nPort Moody Pulse · portmoodypulse.ca";
+ return "My three cards for 2027 ("+FOCUS_LABEL[focus]+"):\n"+picks.map((c,i)=>W[i]+": "+D[c][0]).join("\n")+"\n\n"+summaryText()+"\n\nCheck yours here: https://www.portmoodypulse.ca/tarot-2027.html\nPort Moody Pulse · portmoodypulse.ca";
 }
 $("again").onclick=()=>{start();scrollTo(0,0)};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(readingText());$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy failed, take a screenshot"}};
@@ -205,10 +205,10 @@ function drawShare(){
  return cv;
 }
 $("shareIg").onclick=async()=>{const cv=drawShare();cv.toBlob(async b=>{const f=new File([b],"my-three-cards-2027.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"My three cards for 2027",text:readingText()})}catch(e){}}else{const a=document.createElement("a");a.download="my-three-cards-2027.png";a.href=cv.toDataURL("image/png");a.click();alert("Image downloaded. Open Instagram and add it to your Story or post.")}})};
-$("shareWhats").onclick=()=>open("https://wa.me/?text="+encodeURIComponent(readingText()+" https://portmoodypulse.ca/tarot-2027.html"),"_blank");
-$("shareFb").onclick=()=>open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent("https://portmoodypulse.ca/tarot-2027.html"),"_blank");
+$("shareWhats").onclick=()=>open("https://wa.me/?text="+encodeURIComponent(readingText()+" https://www.portmoodypulse.ca/tarot-2027.html"),"_blank");
+$("shareFb").onclick=()=>open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent("https://www.portmoodypulse.ca/tarot-2027.html"),"_blank");
 $("shareX").onclick=()=>open("https://twitter.com/intent/tweet?text="+encodeURIComponent(readingText()),"_blank");
-$("shareLink").onclick=async()=>{await navigator.clipboard.writeText("https://portmoodypulse.ca/tarot-2027.html");$("shareLink").textContent="Link copied"};
+$("shareLink").onclick=async()=>{await navigator.clipboard.writeText("https://www.portmoodypulse.ca/tarot-2027.html");$("shareLink").textContent="Link copied"};
 $("download").onclick=()=>{const a=document.createElement("a");a.download="my-three-cards-2027.png";a.href=drawShare().toDataURL("image/png");a.click()};
 $("share").onclick=async()=>{
  const cv=drawShare();
