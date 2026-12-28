@@ -89,6 +89,7 @@ small.disclaimer{display:block;color:var(--muted);margin-top:1.6rem}
 <section id="reading" tabindex="-1" aria-label="Your reading"></section>
 <div id="after" hidden>
 <button class="btn" id="share">Share my three cards</button>
+<button class="btn" id="shareIg">Instagram</button>
 <button class="btn" id="shareWhats">WhatsApp</button>
 <button class="btn" id="shareFb">Facebook</button>
 <button class="btn" id="shareX">X</button>
@@ -203,6 +204,7 @@ function drawShare(){
  x.fillStyle="#EAA93C";x.font="700 32px Inter, sans-serif";x.fillText("portmoodypulse.ca",540,1260);
  return cv;
 }
+$("shareIg").onclick=async()=>{const cv=drawShare();cv.toBlob(async b=>{const f=new File([b],"my-three-cards-2027.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"My three cards for 2027",text:readingText()})}catch(e){}}else{const a=document.createElement("a");a.download="my-three-cards-2027.png";a.href=cv.toDataURL("image/png");a.click();alert("Image downloaded. Open Instagram and add it to your Story or post.")}})};
 $("shareWhats").onclick=()=>open("https://wa.me/?text="+encodeURIComponent(readingText()+" https://portmoodypulse.ca/tarot-2027.html"),"_blank");
 $("shareFb").onclick=()=>open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent("https://portmoodypulse.ca/tarot-2027.html"),"_blank");
 $("shareX").onclick=()=>open("https://twitter.com/intent/tweet?text="+encodeURIComponent(readingText()),"_blank");
