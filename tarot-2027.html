@@ -164,7 +164,7 @@ function summaryText(){
  return `Your 2027 starts with ${n[0]}, turns on ${n[1]} in the middle of the year, and lands with ${n[2]}. Read together, for ${FOCUS_LABEL[focus].toLowerCase()}, it is a year that asks you to begin honestly, adjust in the middle rather than force it, and finish by trusting what the first two stretches taught you.`;
 }
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const ARTIMG={}; D.forEach(c=>{const im=new Image(); im.src="tarot-art/"+slug(c[0])+".webp"; ARTIMG[c[0]]=im});
+const ARTIMG={}; D.forEach(c=>{const im=new Image(); im.src=ART[slug(c[0])]; ARTIMG[c[0]]=im});
 function render(){
  $("reading").innerHTML=picks.map((c,i)=>`<article>
   <div class="art" data-art-slot="${D[c][0]}"><img src="${ART[slug(D[c][0])]}" alt="${D[c][0]} card art" loading="lazy"></div>
