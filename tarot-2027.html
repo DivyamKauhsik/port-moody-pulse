@@ -174,7 +174,7 @@ function render(){
   +`<div class="summary"><h3>Your year, in one story</h3><p>${summaryText()}</p></div>`;
 }
 function readingText(){
- return "My three cards for 2027 ("+FOCUS_LABEL[focus]+"):\n"+picks.map((c,i)=>W[i]+": "+D[c][0]).join("\n")+"\n\n"+summaryText()+"\n\nPort Moody Pulse · portmoodypulse.ca";
+ return "My three cards for 2027 ("+FOCUS_LABEL[focus]+"):\n"+picks.map((c,i)=>W[i]+": "+D[c][0]).join("\n")+"\n\n"+summaryText()+"\n\nCheck yours here: https://portmoodypulse.ca/tarot-2027.html\nPort Moody Pulse · portmoodypulse.ca";
 }
 $("again").onclick=()=>{start();scrollTo(0,0)};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(readingText());$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy failed, take a screenshot"}};
