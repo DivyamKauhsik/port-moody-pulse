@@ -79,12 +79,12 @@ small.disclaimer{display:block;color:var(--muted);margin-top:1.6rem}
 <section id="gate" class="gate" hidden aria-label="Unlock your reading">
 <h3>Your cards are picked</h3>
 <p>Join Port Moody Pulse, free every Friday, and unlock your full 2027 reading and share image.</p>
-<form id="gateForm" action="https://portmoodypulse.beehiiv.com/subscribe" method="get" target="_blank" rel="noopener">
+<form id="gateForm" action="https://portmoodypulse.beehiiv.com/subscribe" method="get" target="beehiivFrame" rel="noopener">
 <input type="email" name="email" id="gateEmail" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
 <button class="btn" type="submit">Unlock my reading</button>
 </form>
 <button class="already" id="already" type="button">Already subscribed? Unlock</button>
-<small>Free weekly newsletter. Unsubscribe anytime. We will open the subscribe page to confirm.</small>
+<iframe name="beehiivFrame" title="Subscribe" style="width:100%;height:220px;border:0;border-radius:10px;background:#fff"></iframe><small>Free weekly newsletter. Unsubscribe anytime. Subscribe above, your reading unlocks here, no new page.</small>
 </section>
 <section id="reading" tabindex="-1" aria-label="Your reading"></section>
 <div id="after" hidden>
